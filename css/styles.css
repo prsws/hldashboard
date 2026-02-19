@@ -1,0 +1,278 @@
+:root {
+    --tile-gap: 1rem;
+}
+
+/* Tile Grid Layout */
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--tile-gap);
+    margin-bottom: var(--pico-spacing);
+}
+
+/* Tile image */
+.tile-image {
+    height: 40px;
+    width: 40px;
+}
+
+/* Tile Component */
+.tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+    text-decoration: none;
+    color: var(--pico-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: var(--pico-card-background-color);
+    height: 100%;
+    min-height: 100px;
+}
+
+.tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pico-card-sectionning-background-color) 0 4px 12px;
+    text-decoration: none;
+}
+
+.tile-label {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.tile-desc {
+    font-size: 0.85rem;
+    color: var(--pico-muted-color);
+    display: block;
+}
+
+.tile-status-indicator {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    display: inline-block;
+}
+
+/* Status Colors */
+[data-status="unknown"] .status-dot { background-color: #888; }
+[data-status="unknown"] .tile { border-left: 4px solid #888; }
+
+[data-status="up"] .status-dot { background-color: var(--pico-ins-color); }
+[data-status="up"] .tile { border-left: 4px solid var(--pico-ins-color); }
+
+[data-status="down"] .status-dot { background-color: var(--pico-del-color); }
+[data-status="down"] .tile { border-left: 4px solid var(--pico-del-color); }
+
+/* Placeholders */
+.tile-placeholder {
+    border-style: dashed;
+    opacity: 0.6;
+    cursor: default;
+    pointer-events: none;
+}
+.tile-placeholder:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Hero Specific */
+.hero-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* iPhone Specific Tweaks */
+@media (max-width: 576px) {
+    .tile-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .tile {
+        padding: 1.25rem 1rem;
+    }
+    .tile-label {
+        font-size: 1.2rem;
+    }
+}
+#theme-toggle {
+    padding: 0.5rem;
+    line-height: 1;
+    font-size: 1.25rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Logo Styling */
+.logo {
+    height: 5rem;
+    width: auto;
+    margin-right: 1.25rem;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* Header/Nav Alignment */
+header.container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+header nav {
+    align-items: center;
+}
+
+header nav ul:first-child {
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+header nav ul:first-child li {
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+header nav ul:last-child {
+    padding-right: 0;
+}
+
+/* Header hgroup tweaks */
+header hgroup {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+header hgroup h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+header hgroup h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0;
+    color: var(--pico-muted-color);
+}
+
+#currentDateTimeDisplay {
+    font-size: 0.9rem;
+    color: var(--pico-muted-color);
+    font-family: var(--pico-font-family);
+    white-space: nowrap;
+}
+
+.header-status-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 1.5rem;
+}
+
+.status-subtext {
+    font-size: 0.9rem;
+    color: var(--pico-muted-color);
+
+}
+
+#rebootDisplay.reboot-required {
+    color: var(--pico-del-color);
+    font-weight: bold;
+}
+
+/* Mobile Adjustments for Logo/Header */
+@media (max-width: 576px) {
+    .header-status-group {
+        display: none;
+    }
+    .logo {
+        height: 2.5rem;
+        margin-right: 0.75rem;
+    }
+    header hgroup h1 {
+        font-size: 1.25rem;
+    }
+    header hgroup p {
+        font-size: 0.75rem;
+    }
+}
+
+.float-right {
+    float: right;
+}
+
+/* VPN/WAN IP mismatch warning — VPN DNS record is stale */
+.vpn-mismatch {
+    color: var(--pico-del-color);
+    font-weight: bold;
+}
+
+/* VPN Sync button — small inline button */
+.vpn-sync-btn {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    margin-left: 0.5rem;
+    margin-bottom: 0;
+    width: auto;
+    line-height: 1.2;
+    vertical-align: middle;
+}
+
+/* VPN Sync result message */
+.vpn-sync-result {
+    font-size: 0.75rem;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+/* Toast notifications */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--pico-border-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.toast-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.toast-success {
+    background-color: var(--pico-ins-color);
+    color: #fff;
+}
+
+.toast-error {
+    background-color: var(--pico-del-color);
+    color: #fff;
+}
