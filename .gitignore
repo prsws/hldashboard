@@ -1,0 +1,19 @@
+# --- Secrets ---
+.env
+
+# --- Runtime/cache data ---
+php/data/
+*.sqlite
+*.sqlite3
+*.db
+
+# --- IDE / OS noise ---
+.idea/
+.DS_Store
+
+# --- Optional local copies / backups ---
+js/scripts-01.js
+php/get-opnsense-uptime-01.php
+php/get-wan-ip-01.php
+php/sync-vpn-ip-01.php
+php/phpinfo.php
