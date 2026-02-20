@@ -1,7 +1,7 @@
 <?php
 
 // Database configuration
-$databasePath = './data/hldashboard.db';
+$databasePath = '../data/hldashboard.db';
 
 // Connect to the SQLite database
 try {
@@ -34,10 +34,10 @@ function runSqlFile($filename, $pdo)
 }
 
 // Execute schema.sql
-runSqlFile('schema.sql', $pdo);
+runSqlFile('../data/schema.sql', $pdo);
 
 // Execute seed.example.sql
-runSqlFile('seed.example.sql', $pdo);
+runSqlFile('../data/seed.casadelta.sql', $pdo);
 
 echo "Database initialized successfully.\n";
 

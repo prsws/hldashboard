@@ -131,8 +131,8 @@ try {
         $cacheTtlSeconds = 0;
     }
 
-    $dataDir = __DIR__ . '/data';
-    $cacheDbPath = $dataDir . '/dashboard_cache.sqlite';
+    $dataDir = __DIR__ . '/../data';
+    $cacheDbPath = $dataDir . '/dashboard_cache.db';
 
     if (!is_dir($dataDir)) {
         if (!mkdir($dataDir, 0770, true) && !is_dir($dataDir)) {

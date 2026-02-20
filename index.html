@@ -82,101 +82,29 @@
                 </table>
 
                 <footer>
-                    <div class="tile-grid">
-                        <a href="http://192.168.1.1/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/opnsense.png" alt="opnsense logo" class="tile-image">
-                                <span class="tile-label">opnsense</span>
-                            </div>
-                            <span class="tile-desc">Router/Firewall</span>
-                            <div class="tile-status-indicator"><span class="status-dot"></span> <span class="status-text">Running</span></div>
-                        </a>
-                        <a href="http://192.168.1.6/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/switchlogo.png" alt="generic switch" class="tile-image">
-                                <span class="tile-label">sw1</span>
-                            </div>
-                            <span class="tile-desc">Backbone Switch</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.1.6" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.1.7/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/switchlogo.png" alt="generic switch" class="tile-image">
-                                <span class="tile-label">sw2</span>
-                            </div>
-                            <span class="tile-desc">Switch 2</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.1.7" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.1.10/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/router.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">archerax73</span>
-                            </div>
-                            <span class="tile-desc">IoT WiFi AP</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.1.10" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.1.23/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/router.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">archerbe6500</span>
-                            </div>
-                            <span class="tile-desc">Client WiFi AP</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.1.23" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.1.27/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/router.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">asus</span>
-                            </div>
-                            <span class="tile-desc">Cam WiFi AP</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.1.27" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://10.0.0.138/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/router.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">nokia</span>
-                            </div>
-                            <span class="tile-desc">ISP Edge Modem</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=10.0.0.138" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
+                    <div id="localTiles"
+                         hx-get="php/render-section.php?section=local"
+                         hx-trigger="load"
+                         hx-swap="innerHTML">
                     </div>
                 </footer>
             </article>
         </section>
 
-        <section id="networkcloud">
-            <article id="cloudservices">
+        <!-- Cloud Section -->
+        <section id="cloud">
+            <article id="cloudtitle">
                 <h5>Cloud Services</h5>
                 <footer>
-                    <div class="tile-grid">
-                        <a href="http://dev.prsws.com:3001/dashboard" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/uptimekuma.svg" alt="generic router" class="tile-image">
-                                <span class="tile-label">Uptime Kuma</span>
+                    <div id="cloudTiles"
+                         hx-get="php/render-section.php?section=cloud"
+                         hx-trigger="load"
+                         hx-swap="innerHTML">
+                        <div class="tile-grid">
+                            <div class="tile tile-placeholder">
+                                <span class="tile-label">Loading…</span>
                             </div>
-                            <span class="tile-desc">Status Monitor</span>
-                        </a>
-                        <a href="https://mail.prsws.com/admin#system_status" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/miablogo.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">MIAB</span>
-                            </div>
-                            <span class="tile-desc">Email/DNS Management</span>
-                        </a>
-                        <a href="https://cloud.digitalocean.com" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/digitalocean.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">DigitalOcean</span>
-                            </div>
-                            <span class="tile-desc">Cloud Server Management</span>
-                        </a>
-                        <a href="https://godaddy.com" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/GoDaddy-Logo.wine.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">GoDaddy</span>
-                            </div>
-                            <span class="tile-desc">Domain Registrar</span>
-                        </a>
+                        </div>
                     </div>
                 </footer>
             </article>
@@ -187,63 +115,15 @@
             <article id="nodestitle">
                 <h5>Nodes</h5>
                 <footer>
-                    <div class="tile-grid">
-                        <a href="http://192.168.10.8:8181/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/synology.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">nas</span>
+                    <div id="nodesTiles"
+                         hx-get="php/render-section.php?section=nodes"
+                         hx-trigger="load"
+                         hx-swap="innerHTML">
+                        <div class="tile-grid">
+                            <div class="tile tile-placeholder">
+                                <span class="tile-label">Loading…</span>
                             </div>
-                            <span class="tile-desc">Storage</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.8" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.10.11:8123/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/home-assistant.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">ha</span>
-                            </div>
-                            <span class="tile-desc">Home Assistant</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.11" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.10.25:8006/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/proxmox.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">pve1</span>
-                            </div>
-                            <span class="tile-desc">Proxmox VE</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.25" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="http://192.168.10.88:8007/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/proxmox.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">pbs</span>
-                            </div>
-                            <span class="tile-desc">Proxmox Backup</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.88" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="vnc://192.168.10.3/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/apple-retro.png" alt="apple logo" class="tile-image">
-                                <span class="tile-label">macminim4</span>
-                            </div>
-                            <span class="tile-desc">Workstation</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.3" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="vnc://192.168.10.5/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/apple-retro.png" alt="apple logo" class="tile-image">
-                                <span class="tile-label">macstudio</span>
-                            </div>
-                            <span class="tile-desc">LLM Compute</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.5" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
-                        <a href="vnc://192.168.10.2" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/windows-11.png" alt="windows logo" class="tile-image">
-                                <span class="tile-label">pepews4</span>
-                            </div>
-                            <span class="tile-desc">LLM Compute</span>
-                            <div class="tile-status-indicator" hx-get="php/ping.php?ip=192.168.10.2" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="status-dot"></span> <span class="status-text">Unknown</span></div>
-                        </a>
+                        </div>
                     </div>
                 </footer>
             </article>
@@ -254,36 +134,22 @@
             <article id="appstitle">
                 <h5>Local Apps</h5>
                 <footer>
-                    <div class="tile-grid">
-                        <a href="http://192.168.10.8:8000/dashboard" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/paperless-ng.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">paperless-ngx</span>
+                    <div id="appsTiles"
+                         hx-get="php/render-section.php?section=apps"
+                         hx-trigger="load"
+                         hx-swap="innerHTML">
+                        <div class="tile-grid">
+                            <div class="tile tile-placeholder">
+                                <span class="tile-label">Loading…</span>
                             </div>
-                            <span class="tile-desc">Document Management</span>
-                        </a>
-                        <a href="http://192.168.10.8:8096/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/jellyfin.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">jellyfin</span>
-                            </div>
-                            <span class="tile-desc">Media Server</span>
-                        </a>
-                        <a href="http://192.168.10.8:3100/" target="_blank" rel="noopener noreferrer" class="tile" data-status="unknown">
-                            <div>
-                                <img src="images/homebox.png" alt="generic router" class="tile-image">
-                                <span class="tile-label">homebox</span>
-                            </div>
-                            <span class="tile-desc">Inventory Manager</span>
-                        </a>
+                        </div>
                     </div>
                 </footer>
             </article>
         </section>
     </main>
-
     <footer class="container">
-        <small>Powered by OPNsense, nginx, PHP8.3, SQLite, Pico.css & HTMX. No external dependencies.</small>
+        <small>Powered by OPNsense, nginx, PHP8.3, SQLite, Pico.css & HTMX.</small>
     </footer>
 </body>
 </html>
