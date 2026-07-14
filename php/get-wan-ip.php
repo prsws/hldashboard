@@ -12,9 +12,11 @@ declare(strict_types=1);
 
 header('Content-Type: text/plain; charset=utf-8');
 header('Cache-Control: no-store');
+require_once __DIR__ . '/load-env.php';
+loadEnv(__DIR__ . '/../.env');
 
-$url = getenv('WAN_IP_URL') ?: 'https://ifconfig.me/ip';
-$userAgent = getenv('DASHBOARD_USER_AGENT') ?: 'CasaDeltaDashboard/1.0 (+https://example.invalid)';
+$url = getenv('WAN_IP_URL') ?: '';
+$userAgent = getenv('DASHBOARD_USER_AGENT') ?: '';
 
 $ch = curl_init($url);
 curl_setopt_array($ch, [

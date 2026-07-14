@@ -15,6 +15,13 @@ declare(strict_types=1);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
 
+// Enable error display for debugging (remove after fixing)
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
+require_once __DIR__ . '/load-env.php';
+loadEnv();
+
 function h(string $s): string
 {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -41,11 +48,18 @@ if (!in_array($section, $allowedSections, true)) {
     placeholder('Invalid section', 400);
 }
 
-$dbPathEnv = getenv('DASHBOARD_DB_PATH');
-$dbPath = is_string($dbPathEnv) && $dbPathEnv !== '' ? $dbPathEnv : (__DIR__ . '/../data/hldashboard.db');
+$dbPath = getProjectPath('data/hldashboard.db');
+
+// Debug: log the resolved path
+error_log("render-section.php: Attempting to open database at {$dbPath}");
+error_log("render-section.php: Database file exists: " . (file_exists($dbPath) ? 'YES' : 'NO'));
+error_log("render-section.php: Database is readable: " . (is_readable($dbPath) ? 'YES' : 'NO'));
+error_log("render-section.php: Project root: " . getProjectRoot());
+error_log("render-section.php: DOCUMENT_ROOT: " . ($_SERVER['DOCUMENT_ROOT'] ?? 'NOT SET'));
 
 if (!is_file($dbPath)) {
-    placeholder('Database not found', 500);
+    error_log("render-section.php: Database not found at {$dbPath}");
+    placeholder('Database not found: ' . $dbPath, 500);
 }
 
 try {
@@ -63,8 +77,13 @@ try {
     $stmt->execute([':section' => $section]);
     $tiles = $stmt->fetchAll();
 } catch (Throwable $e) {
-    error_log('render-section.php: ' . $e->getMessage());
-    placeholder('Failed to load tiles', 500);
+    error_log('render-section.php ERROR: ' . $e->getMessage());
+    error_log('render-section.php ERROR FILE: ' . $e->getFile());
+    error_log('render-section.php ERROR LINE: ' . $e->getLine());
+    error_log('render-section.php ERROR TRACE: ' . $e->getTraceAsString());
+
+    // Show error in response for debugging (remove in production)
+    placeholder('Failed to load tiles: ' . $e->getMessage(), 500);
 }
 
 echo '<div class="tile-grid">';

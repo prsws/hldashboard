@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
-
+require_once __DIR__ . '/load-env.php';
+loadEnv(__DIR__ . '/.env');
 /**
  * @file sync-vpn-ip.php
  * @description HTMX endpoint that updates the MIAB custom DNS A record for vpn.prsws.net
@@ -12,11 +13,12 @@ declare(strict_types=1);
 
 header('Content-Type: text/plain; charset=utf-8');
 header('Cache-Control: no-store');
-
+require_once __DIR__ . '/load-env.php';
+loadEnv(__DIR__ . '/../.env');
 // --- Step 1: Get current WAN IP ---
 
-$wanIpUrl = getenv('WAN_IP_URL') ?: 'https://ifconfig.me/ip';
-$userAgent = getenv('DASHBOARD_USER_AGENT') ?: 'CasaDeltaDashboard/1.0 (+https://example.invalid)';
+$wanIpUrl = getenv('WAN_IP_URL') ?: '';
+$userAgent = getenv('DASHBOARD_USER_AGENT') ?: '';
 
 $ch = curl_init($wanIpUrl);
 curl_setopt_array($ch, [

@@ -24,7 +24,7 @@
                 <li><h2>Homelab Dashboard</h2></li>
                 <li class="float-right"><fieldset role="group">
                     <button class="outline contrast"
-                            id="theme-toggle"
+      +                      id="theme-toggle"
                             aria-label="Toggle dark mode"
                             hx-on:click="toggleTheme()">🌙</button>
                 </fieldset></li>
@@ -43,7 +43,7 @@
                 <table>
                     <thead>
                         <tr>
-                            <td><h5>Local Network</h5></td>
+                            <td><h5>Status</h5></td>
                             <td><div id="opnsenseStatusDisplay" class="status-subtext">
                                 Uptime
                                 <span id="uptimeDisplay"
@@ -80,12 +80,22 @@
                         </tr>
                     </tbody>
                 </table>
+            </article>
+        </section>
 
+        <section id="local">
+            <article id="localtitle">
+                <h5>Local Network</h5>
                 <footer>
                     <div id="localTiles"
                          hx-get="php/render-section.php?section=local"
                          hx-trigger="load"
                          hx-swap="innerHTML">
+                        <div class="tile-grid">
+                            <div class="tile tile-placeholder">
+                                <span class="tile-label">Loading…</span>
+                            </div>
+                        </div>
                     </div>
                 </footer>
             </article>
@@ -113,7 +123,7 @@
         <!-- Nodes Section -->
         <section id="nodes">
             <article id="nodestitle">
-                <h5>Nodes</h5>
+                <h5>Nodes/Hosts</h5>
                 <footer>
                     <div id="nodesTiles"
                          hx-get="php/render-section.php?section=nodes"

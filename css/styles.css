@@ -39,14 +39,14 @@
 }
 
 .tile-label {
-    font-weight: bold;
-    font-size: 1rem;
+    font-weight: normal;
+    font-size: 0.75rem;
     margin-bottom: 0.25rem;
     display: block;
 }
 
 .tile-desc {
-    font-size: 0.85rem;
+    font-size: 0.5rem;
     color: var(--pico-muted-color);
     display: block;
 }

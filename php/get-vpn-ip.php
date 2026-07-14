@@ -18,13 +18,16 @@ declare(strict_types=1);
 
 header('Content-Type: text/plain; charset=utf-8');
 header('Cache-Control: no-store');
+require_once __DIR__ . '/load-env.php';
+loadEnv(__DIR__ . '/../.env');
 
-$url = 'https://mail.prsws.com/admin/dns/custom/vpn.prsws.net/A';
+$url = getenv('MIAB_DDNS_URL') ?: '';
+
 
 // Prefer environment variables so you don't hardcode credentials in the file.
 // Set these in your web server / service config.
-$user = getenv('MIAB_USER') ?: 'miab@prsws.com';
-$pass = getenv('MIAB_PASS') ?: 'Rasete47!';
+$user = getenv('MIAB_USER') ?: '';
+$pass = getenv('MIAB_PASS') ?: '';
 
 $ch = curl_init($url);
 curl_setopt_array($ch, [

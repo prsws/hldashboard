@@ -113,6 +113,9 @@ function requireEnv(string $name): string
 }
 
 try {
+//    loadEnvFile(__DIR__ . '/../.env');
+    // Load shared path functions
+    require_once __DIR__ . '/load-env.php';
     loadEnvFile(__DIR__ . '/../.env');
 
     $opnsenseBaseUrl = rtrim(requireEnv('OPNSENSE_BASE_URL'), '/');
@@ -131,8 +134,10 @@ try {
         $cacheTtlSeconds = 0;
     }
 
-    $dataDir = __DIR__ . '/../data';
-    $cacheDbPath = $dataDir . '/dashboard_cache.db';
+//    $dataDir = __DIR__; // . '/../data';
+//    $cacheDbPath = $dataDir . '/hldashboard_cache.db';
+    $cacheDbPath = getProjectPath('php/hldashboard_cache.db');
+    $dataDir = dirname($cacheDbPath);
 
     if (!is_dir($dataDir)) {
         if (!mkdir($dataDir, 0770, true) && !is_dir($dataDir)) {
